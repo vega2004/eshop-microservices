@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#183b60" />
+    <title>eShop sin conexión</title>
+    <style>
+      :root {
+        color: #172033;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #f5f7fb;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        margin: 0;
+        padding: 1.5rem;
+        background:
+          radial-gradient(circle at 12% -8%, rgb(220 232 245 / 0.8), transparent 28rem),
+          linear-gradient(180deg, #f5f7fb, #eef2f7 62%, #f5f7fb);
+      }
+
+      main {
+        width: min(100%, 680px);
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        text-align: center;
+        background: rgb(255 255 255 / 0.94);
+        border: 1px solid #d9e0ea;
+        border-radius: 24px;
+        box-shadow: 0 14px 34px rgb(16 38 61 / 0.1);
+      }
+
+      .brand {
+        width: 4rem;
+        height: 4rem;
+        display: inline-grid;
+        place-items: center;
+        margin-bottom: 1rem;
+        color: #183b60;
+        font-size: 2rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #ffffff, #dce8f5);
+        border: 1px solid #d9e0ea;
+        border-radius: 18px;
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        color: #10263d;
+        font-size: clamp(2rem, 6vw, 3rem);
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0 auto 1.5rem;
+        color: #657287;
+        font-size: 1.05rem;
+      }
+
+      button {
+        min-height: 2.75rem;
+        padding: 0.72rem 1rem;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+        background: linear-gradient(135deg, #10263d, #1f4e79);
+        border: 1px solid transparent;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="brand" aria-hidden="true">e</span>
+      <h1>No tienes conexión a Internet.</h1>
+      <p>
+        Algunas funciones de eShop requieren conexión para consultar productos actualizados,
+        administrar tu carrito y realizar pedidos.
+      </p>
+      <button type="button" onclick="window.location.reload()">Reintentar conexión</button>
+    </main>
+  </body>
+</html>

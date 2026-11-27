@@ -15,6 +15,7 @@ import {
 import { getOrderTicket, openTicketPdf } from '../../orders/services/ticketsService.js'
 import BasketItem from '../components/BasketItem.jsx'
 import { useBasket } from '../hooks/useBasket.js'
+import { useOnlineStatus } from '../../../pwa/useOnlineStatus.js'
 
 const DELETE_BASKET_ERROR_MESSAGE = 'No fue posible eliminar el carrito.'
 const UPDATE_ITEM_ERROR_MESSAGE = 'No fue posible actualizar el producto del carrito.'
@@ -43,6 +44,7 @@ function BasketPage() {
   const [productToRemove, setProductToRemove] = useState(null)
   const [showClearDialog, setShowClearDialog] = useState(false)
   const idempotencyKeyRef = useRef(null)
+  const isOnline = useOnlineStatus()
 
   useEffect(() => {
     if (items.length === 0) {
@@ -161,6 +163,11 @@ function BasketPage() {
       return
     }
 
+    if (!isOnline) {
+      setOrderError('No tienes conexión. No es posible confirmar compras sin conexión a Internet.')
+      return
+    }
+
     if (!idempotencyKeyRef.current) {
       idempotencyKeyRef.current = `order-${crypto.randomUUID()}`
     }
@@ -204,7 +211,7 @@ function BasketPage() {
   const subtotal = Number.isFinite(totalPrice) ? totalPrice : 0
   const tax = subtotal * TAX_RATE
   const orderTotal = subtotal + tax
-  const canCreateOrder = hasItems && isAuthenticated && Boolean(accessToken) && !creatingOrder
+  const canCreateOrder = hasItems && isAuthenticated && Boolean(accessToken) && !creatingOrder && isOnline
 
   return (
     <section className="page-card basket-page">

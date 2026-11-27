@@ -1,23 +1,54 @@
+
 services:
 
+  # ==========================
+  # CATALOG API
+  # ==========================
   catalog.api:
     image: ${DOCKER_REGISTRY-}catalogapi
     build:
       context: .
       dockerfile: Services/Catalog/Catalog.API/Dockerfile
 
+  # ==========================
+  # BASKET API
+  # ==========================
   basket.api:
     image: ${DOCKER_REGISTRY-}basketapi
     build:
       context: .
       dockerfile: Services/Basket/Basket.API/Dockerfile
 
+  # ==========================
+  # AUTH API
+  # ==========================
   auth.api:
     image: ${DOCKER_REGISTRY-}authapi
     build:
       context: .
       dockerfile: Services/Auth/Auth.API/Dockerfile
 
+  # ==========================
+  # TICKETS API
+  # ==========================
+  tickets.api:
+    image: ${DOCKER_REGISTRY-}ticketsapi
+    build:
+      context: .
+      dockerfile: Services/Tickets/Tickets.API/Dockerfile
+
+  # ==========================
+  # ORDERS API - MONGODB ATLAS
+  # ==========================
+  orders.api:
+    image: ${DOCKER_REGISTRY-}ordersapi
+    build:
+      context: .
+      dockerfile: Services/Orders/Orders.API/Dockerfile
+
+  # ==========================
+  # POSTGRESQL
+  # ==========================
   catalogdb:
     image: postgres:15
 
@@ -27,10 +58,20 @@ services:
   authdb:
     image: postgres:15
 
+  ticketsdb:
+    image: postgres:15
+
+  # ==========================
+  # REDIS
+  # ==========================
   distributedcache:
     image: redis:latest
 
+# ==========================
+# PERSISTENT VOLUMES
+# ==========================
 volumes:
   postgres_catalog:
   postgres_basket:
   postgres_auth:
+  postgres_tickets:

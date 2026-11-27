@@ -12,6 +12,7 @@ import ProductDetailsPage from './features/catalog/pages/ProductDetailsPage.jsx'
 import AdminOrdersPage from './features/orders/pages/AdminOrdersPage.jsx'
 import OrdersPage from './features/orders/pages/OrdersPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import PWAStatus from './pwa/PWAStatus.jsx'
 
 function App() {
   return (
@@ -58,6 +59,7 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <PWAStatus />
       <Footer />
     </div>
   )
